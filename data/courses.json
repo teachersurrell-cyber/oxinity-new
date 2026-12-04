@@ -1,0 +1,35 @@
+[
+  {
+    "id": "english-for-work",
+    "title": "English for Work",
+    "category": "Business English",
+    "level": "All levels",
+    "description": "Communicate with more confidence in meetings, interviews, and everyday work.",
+    "icon": "work",
+    "visualLabel": "Communicate with confidence",
+    "skills": ["Meetings", "Interviews", "Workplace communication"],
+    "teacherSearch": "Business English"
+  },
+  {
+    "id": "conversation-practice",
+    "title": "Conversation Practice",
+    "category": "Conversation",
+    "level": "Beginner to advanced",
+    "description": "Build fluency through useful topics and real-world speaking practice.",
+    "icon": "forum",
+    "visualLabel": "Find your voice",
+    "skills": ["Speaking fluency", "Useful vocabulary", "Everyday topics"],
+    "teacherSearch": "Conversation practice"
+  },
+  {
+    "id": "grammar-foundations",
+    "title": "Grammar Foundations",
+    "category": "Grammar",
+    "level": "Beginner to intermediate",
+    "description": "Understand the patterns that help you speak and write more clearly.",
+    "icon": "edit_note",
+    "visualLabel": "Make the rules work for you",
+    "skills": ["Grammar", "Writing", "Clear communication"],
+    "teacherSearch": "Grammar and writing"
+  }
+]

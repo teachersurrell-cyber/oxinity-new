@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --color-primary: 236 0 140;
+  --color-primary-container: 245 77 163;
+  --color-on-primary: 255 255 255;
+  --color-secondary: 22 139 203;
+  --color-tertiary: 113 66 184;
+  --color-background: 248 250 253;
+  --color-surface: 248 250 253;
+  --color-surface-dim: 225 233 242;
+  --color-surface-bright: 255 255 255;
+  --color-surface-variant: 230 238 247;
+  --color-surface-container-lowest: 255 255 255;
+  --color-surface-container-low: 238 243 248;
+  --color-surface-container: 231 238 245;
+  --color-surface-container-high: 220 231 241;
+  --color-surface-container-highest: 211 224 237;
+  --color-on-surface: 24 35 49;
+  --color-on-surface-variant: 82 98 115;
+  --color-inverse-on-surface: 209 220 231;
+  --color-outline-variant: 156 178 196;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-background: 13 23 37;
+  --color-surface: 13 23 37;
+  --color-surface-dim: 8 14 25;
+  --color-surface-bright: 50 71 97;
+  --color-surface-variant: 34 51 74;
+  --color-surface-container-lowest: 19 32 51;
+  --color-surface-container-low: 25 40 59;
+  --color-surface-container: 34 51 74;
+  --color-surface-container-high: 43 62 87;
+  --color-surface-container-highest: 50 71 97;
+  --color-on-surface: 244 247 252;
+  --color-on-surface-variant: 170 184 202;
+  --color-inverse-on-surface: 37 53 74;
+  --color-outline-variant: 43 58 80;
+}
+
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zoom-img {
+  transform: none;
+  transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+html.js .reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.js .zoom-img {
+  transform: scale(1.1);
+}
+
+html.js .zoom-img.active {
+  transform: scale(1);
+}
+
+.glass-nav {
+  @apply bg-surface/80 backdrop-blur-md;
+}
+
+.magnetic {
+  transition: transform 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal,
+  html.js .reveal,
+  .zoom-img {
+    opacity: 1;
+    transform: none;
+  }
+}

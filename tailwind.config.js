@@ -1,0 +1,82 @@
+import tailwindForms from '@tailwindcss/forms';
+import tailwindContainerQueries from '@tailwindcss/container-queries';
+
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./*.{js,ts,jsx,tsx}",
+    "./components/**/*.{js,ts,jsx,tsx}",
+    "./pages/**/*.{js,ts,jsx,tsx}",
+  ],
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary-fixed-dim": "#f34d9d",
+        "surface-container-low": "rgb(var(--color-surface-container-low) / <alpha-value>)",
+        "surface-container-highest": "rgb(var(--color-surface-container-highest) / <alpha-value>)",
+        "secondary-container": "#d4efff",
+        "primary": "rgb(var(--color-primary) / <alpha-value>)",
+        "on-primary-fixed": "#000000",
+        "outline-variant": "rgb(var(--color-outline-variant) / <alpha-value>)",
+        "surface-tint": "#ec008c",
+        "on-background": "rgb(var(--color-on-surface) / <alpha-value>)",
+        "surface-container": "rgb(var(--color-surface-container) / <alpha-value>)",
+        "error-dim": "#9f0519",
+        "outline": "#667789",
+        "on-secondary-fixed-variant": "#075071",
+        "tertiary": "rgb(var(--color-tertiary) / <alpha-value>)",
+        "tertiary-fixed-dim": "#a894ff",
+        "surface": "rgb(var(--color-surface) / <alpha-value>)",
+        "surface-dim": "rgb(var(--color-surface-dim) / <alpha-value>)",
+        "secondary-fixed-dim": "#badbed",
+        "primary-fixed": "#ff82bc",
+        "inverse-on-surface": "rgb(var(--color-inverse-on-surface) / <alpha-value>)",
+        "on-surface": "rgb(var(--color-on-surface) / <alpha-value>)",
+        "secondary-fixed": "#d4efff",
+        "inverse-primary": "#ff8ac5",
+        "inverse-surface": "#220213",
+        "on-surface-variant": "rgb(var(--color-on-surface-variant) / <alpha-value>)",
+        "on-error": "#ffefee",
+        "on-secondary-container": "#06435f",
+        "on-primary-fixed-variant": "#5e0024",
+        "on-tertiary-fixed-variant": "#3c238e",
+        "secondary": "rgb(var(--color-secondary) / <alpha-value>)",
+        "on-error-container": "#570008",
+        "tertiary-fixed": "#b5a4ff",
+        "surface-bright": "rgb(var(--color-surface-bright) / <alpha-value>)",
+        "primary-container": "rgb(var(--color-primary-container) / <alpha-value>)",
+        "surface-container-lowest": "rgb(var(--color-surface-container-lowest) / <alpha-value>)",
+        "error-container": "#fb5151",
+        "on-secondary-fixed": "#00344d",
+        "on-primary": "rgb(var(--color-on-primary) / <alpha-value>)",
+        "tertiary-dim": "#533da6",
+        "on-tertiary": "#f6f0ff",
+        "tertiary-container": "#b5a4ff",
+        "background": "rgb(var(--color-background) / <alpha-value>)",
+        "on-secondary": "#f2fbff",
+        "on-tertiary-container": "#331786",
+        "primary-dim": "#b90070",
+        "on-primary-container": "#4d001c",
+        "on-tertiary-fixed": "#190057",
+        "error": "#b31b25",
+        "surface-variant": "rgb(var(--color-surface-variant) / <alpha-value>)",
+        "secondary-dim": "#0d72aa",
+        "surface-container-high": "rgb(var(--color-surface-container-high) / <alpha-value>)"
+      },
+      fontFamily: {
+        "headline": ["Manrope", "sans-serif"],
+        "body": ["Inter", "sans-serif"],
+        "label": ["Inter", "sans-serif"]
+      },
+      borderRadius: {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+      },
+    },
+  },
+  plugins: [tailwindForms, tailwindContainerQueries],
+}
