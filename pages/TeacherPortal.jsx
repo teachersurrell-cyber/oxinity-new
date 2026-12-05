@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import teachers from '../data/teachers.json';
 import { useLanguage } from '../i18n/LanguageContext';
+import { getClassroom } from '../shared/classrooms';
 
 const sections = [
   { id: 'business', label: 'Business', icon: 'account_balance' },
@@ -38,15 +39,17 @@ const sectionPages = {
 };
 
 const demoStudents = [
-  { name: 'Student 001', email: 'student001@example.test', level: 'A2', status: 'Active' },
+  { name: 'Daniel Camps', email: 'student001@example.test', level: 'T2', status: 'Active' },
   { name: 'Student 002', email: 'student002@example.test', level: 'B1', status: 'Active' },
   { name: 'Student 003', email: 'student003@example.test', level: 'B2', status: 'Trial' },
 ];
 
 const groups = [
-  { name: 'Business English · Group 01', students: '3 demo students', schedule: 'Monday · 17:00', status: 'Active' },
+  { name: 'TEENS_2 · T2', students: '1 sample student', schedule: 'Saturday · 18:00', status: 'Active' },
   { name: 'Conversation Practice · Group 02', students: '2 demo students', schedule: 'Wednesday · 18:00', status: 'Upcoming' },
 ];
+
+const classroom = getClassroom('teens-t2');
 
 function PortalTable({ columns, rows, emptyMessage = 'No sample records to show.' }) {
   const { t } = useLanguage();
@@ -57,7 +60,7 @@ function PortalTable({ columns, rows, emptyMessage = 'No sample records to show.
 
   return (
     <div className="overflow-x-auto rounded-2xl border border-on-surface/10">
-      <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+      <table className="w-full min-w-[700px] border-collapse text-left text-sm">
         <thead className="bg-surface-container-high text-xs uppercase tracking-wider text-on-surface-variant">
           <tr>{columns.map((column) => <th key={column} scope="col" className="px-4 py-3 font-bold">{t(column)}</th>)}</tr>
         </thead>
@@ -105,16 +108,16 @@ function StatCard({ label, value, detail, icon, prominent = false }) {
 function BusinessOverview() {
   const { t } = useLanguage();
   const balances = [
-    { label: 'Balance', value: '€128.40', detail: 'Demo balance', icon: 'account_balance_wallet' },
-    { label: 'Withheld', value: '€8.00', detail: 'Sample amount', icon: 'lock_clock' },
-    { label: 'Available', value: '€72.40', detail: 'Demo funds', icon: 'payments' },
-    { label: 'Clearing', value: '€48.00', detail: 'Sample amount', icon: 'sync' },
-    { label: 'Transferable', value: '€0.00', detail: 'No transfers in demo', icon: 'outbox' },
+    { label: 'Balance', value: '€46.80', detail: 'Sample account balance', icon: 'account_balance_wallet' },
+    { label: 'Withheld', value: '€10.80', detail: 'Sample amount pending', icon: 'lock_clock' },
+    { label: 'Available', value: '€36.00', detail: 'Sample available funds', icon: 'payments' },
+    { label: 'Clearing', value: '€0.00', detail: 'No sample amount clearing', icon: 'sync' },
+    { label: 'Transferable', value: '€25.20', detail: 'Sample transferable amount', icon: 'outbox' },
   ];
 
   return (
     <div className="space-y-7">
-      <PageIntro eyebrow="Business · demo data" title="Earnings overview" description="Sample totals only; this prototype is not connected to payroll or a payment provider." />
+      <PageIntro eyebrow="Business · screenshot example" title="Earnings overview" description="Example balance figures transcribed from the supplied portal reference; this prototype is not connected to payroll or a payment provider." />
       <div className="grid gap-4 sm:grid-cols-2">
         {balances.filter((balance) => ['Balance', 'Available'].includes(balance.label)).map((balance) => <StatCard key={balance.label} {...balance} prominent />)}
       </div>
@@ -331,6 +334,10 @@ function GeneratedPage() {
 function ClassesPage({ page, setPage }) {
   const { t } = useLanguage();
 
+  if (page === 'attendance') {
+    return <ClassSessionDetails />;
+  }
+
   if (page === 'groups') {
     return (
       <div>
@@ -349,25 +356,12 @@ function ClassesPage({ page, setPage }) {
     );
   }
 
-  if (page === 'attendance') {
-    return (
-      <div>
-        <PageIntro eyebrow="Classes · attendance" title="Attendance" description="Sample attendance for the demo timetable." />
-        <PortalTable columns={['Student', 'Group', 'Date', 'Attendance']} rows={[
-          ['Student 001', 'Business English · Group 01', 'Dec 02, 2026', 'Present'],
-          ['Student 002', 'Business English · Group 01', 'Dec 02, 2026', 'Present'],
-          ['Student 003', 'Conversation Practice · Group 02', 'Dec 03, 2026', 'Scheduled'],
-        ]} />
-      </div>
-    );
-  }
-
   if (page === 'venues') {
     return (
       <div>
         <PageIntro eyebrow="Classes · venues" title="Teaching venues" description="Example online venues available in the prototype." />
         <PortalTable columns={['Venue', 'Format', 'Time zone', 'Status']} rows={[
-          ['Oxinity online room', 'Online', 'Africa/Harare', 'Available'],
+          [classroom.location, 'Live online classroom', 'Africa/Harare', 'Joinable demo'],
           ['Conversation practice room', 'Online', 'UTC', 'Available'],
         ]} />
       </div>
@@ -376,7 +370,7 @@ function ClassesPage({ page, setPage }) {
 
   return (
     <div>
-      <PageIntro eyebrow="Classes · time table" title="Your teaching schedule" description="A sample weekly timetable using fictional groups and learners." />
+      <PageIntro eyebrow="Classes · time table" title="Your teaching schedule" description="Schedule details from the supplied portal reference, with a shared live room for the teacher and student demo accounts." />
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface-container-low px-4 py-3 text-sm">
         <p className="flex items-center gap-2 font-semibold text-on-surface">
           <span className="material-symbols-outlined text-lg text-primary" aria-hidden="true">calendar_month</span>
@@ -385,16 +379,139 @@ function ClassesPage({ page, setPage }) {
         <p className="text-on-surface-variant">{t('Africa/Harare · UTC+02')}</p>
       </div>
       <div className="mb-5 grid gap-4 sm:grid-cols-2">
-        <StatCard label="This week" value="2 classes" detail="Sample schedule" icon="event" />
-        <StatCard label="Teaching time" value="3 hours" detail="Fictional total" icon="schedule" />
+        <StatCard label="This week" value="1 class" detail="Sample schedule" icon="event" />
+        <StatCard label="Teaching time" value="30 minutes" detail="Sample lesson duration" icon="schedule" />
       </div>
-      <PortalTable columns={['Day', 'Time', 'Class', 'Group', 'Venue']} rows={[
-        ['Monday', '17:00–18:00', 'Business English', 'Group 01', 'Online room'],
-        ['Wednesday', '18:00–19:00', 'Conversation practice', 'Group 02', 'Online room'],
+      <PortalTable columns={['Day', 'Time', 'Level', 'Class', 'Group', 'Venue', 'Join']} rows={[
+        [
+          'Saturday',
+          classroom.time,
+          classroom.level,
+          classroom.title,
+          classroom.specialization,
+          classroom.location,
+          <Link to={`/classroom/${classroom.id}`} className="font-bold text-primary hover:text-primary-dim">{t('Join class')} →</Link>,
+        ],
+        ['Monday', '20:00–20:30', 'T2', 'Conversation practice', 'TEENS_2', classroom.location, 'Cancelled'],
       ]} />
       <button type="button" onClick={() => setPage('groups')} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary hover:bg-primary-dim">
       <span className="material-symbols-outlined text-lg" aria-hidden="true">add</span> {t('View teaching groups')}
       </button>
+    </div>
+  );
+}
+
+function ClassSessionDetails() {
+  const { t } = useLanguage();
+  const [selectedLesson, setSelectedLesson] = useState(classroom.lessons[0]);
+
+  return (
+    <div>
+      <PageIntro
+        eyebrow="Classes · attendance"
+        title="Lesson and attendance record"
+        description="Class details, attendance, and lesson feedback based on the supplied teacher-portal reference."
+      />
+      <section className="mb-6 rounded-2xl border border-on-surface/10 bg-surface-container-low p-5 sm:p-6" aria-label={t('Class details')}>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h3 className="font-headline text-xl font-extrabold text-on-surface">{t(classroom.title)}</h3>
+            <p className="mt-1 text-sm text-on-surface-variant">{t('Level {level} · {specialization}', { level: classroom.level, specialization: classroom.specialization })}</p>
+          </div>
+          <Link to={`/classroom/${classroom.id}`} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-bold text-on-primary hover:bg-primary-dim">
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">video_call</span>
+            {t('Join live class')}
+          </Link>
+        </div>
+        <dl className="mt-5 grid gap-4 border-t border-on-surface/10 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ['Date', classroom.recordDate],
+            ['Time', classroom.time],
+            ['Location', classroom.location],
+            ['Specialization', classroom.specialization],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">{t(label)}</dt>
+              <dd className="mt-1 font-semibold text-on-surface">{t(value)}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <div className="mb-5 flex gap-2 overflow-x-auto border-b border-on-surface/10 pb-2" role="tablist" aria-label={t('Lesson tabs')}>
+        {classroom.lessons.map((lesson) => (
+          <button
+            key={lesson.title}
+            id={`lesson-${lesson.type ?? lesson.title.toLowerCase().replaceAll(' ', '-')}-tab`}
+            type="button"
+            role="tab"
+            aria-selected={selectedLesson.title === lesson.title}
+            onClick={() => setSelectedLesson(lesson)}
+            className={`shrink-0 rounded-xl px-4 py-2.5 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+              selectedLesson.title === lesson.title ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface'
+            }`}
+          >
+            {t(lesson.title)}
+          </button>
+        ))}
+      </div>
+
+      <section
+        role="tabpanel"
+        aria-labelledby={`lesson-${selectedLesson.type ?? selectedLesson.title.toLowerCase().replaceAll(' ', '-')}-tab`}
+        className="rounded-2xl border border-on-surface/10 bg-surface p-5 sm:p-6"
+      >
+        {selectedLesson.type === 'attendance' ? (
+          <>
+            <h3 className="font-headline text-lg font-extrabold text-on-surface">{t('Attendance')}</h3>
+            <p className="mt-1 text-sm text-on-surface-variant">{t('Sample record from the supplied class reference.')}</p>
+            <PortalTable columns={['Student', 'Group', 'Date', 'Attendance']} rows={[
+              [classroom.student.name, classroom.specialization, classroom.recordDate, classroom.student.status],
+            ]} />
+            <div className="mt-5">
+              <p className="text-sm font-bold text-on-surface">{t('Sample learner feedback')}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {classroom.student.feedback.map((rating, index) => (
+                  <span
+                    key={`${rating}-${index}`}
+                    className={`rounded-full px-3 py-1.5 text-sm font-bold ${rating >= 3 ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}
+                  >
+                    {t('Activity {number}: {rating}/5', { number: index + 1, rating })}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </>
+        ) : selectedLesson.type === 'questions' ? (
+          <>
+            <h3 className="font-headline text-lg font-extrabold text-on-surface">{t('Quick questions')}</h3>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-on-surface-variant">
+              <li>{t('What did you do yesterday?')}</li>
+              <li>{t('Which social media do you use to keep in touch with friends?')}</li>
+              <li>{t('What have you been learning recently?')}</li>
+            </ul>
+          </>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">{t(selectedLesson.category)}</p>
+                <h3 className="mt-1 font-headline text-lg font-extrabold text-on-surface">{t(selectedLesson.title)}</h3>
+              </div>
+              <div className="flex items-center gap-1 text-sky-600" aria-label={t('Sample feedback: {rating} out of 5', { rating: selectedLesson.rating })}>
+                {Array.from({ length: 5 }, (_, index) => (
+                  <span key={index} className="material-symbols-outlined text-xl" aria-hidden="true">
+                    {index < selectedLesson.rating ? 'star' : 'star_outline'}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-on-surface-variant">
+              {t('Sample learner feedback for this lesson topic. The live room is separate from this example record.')}
+            </p>
+          </>
+        )}
+      </section>
     </div>
   );
 }

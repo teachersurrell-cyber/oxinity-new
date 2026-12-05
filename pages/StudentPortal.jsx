@@ -1,11 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
+import { getClassroom } from '../shared/classrooms';
 
 const learningPaths = [
   { title: 'English for Work', detail: 'Meetings, interviews, and workplace communication', progress: 35, icon: 'work' },
   { title: 'Conversation Practice', detail: 'Build fluency through useful everyday topics', progress: 60, icon: 'forum' },
 ];
+
+const classroom = getClassroom('teens-t2');
 
 export default function StudentPortal({ account }) {
   const { t } = useLanguage();
@@ -61,10 +64,24 @@ export default function StudentPortal({ account }) {
 
         <aside className="space-y-6">
           <section className="rounded-3xl border border-primary/10 bg-surface-container-low p-6 sm:p-7" aria-labelledby="next-lesson">
-            <p className="text-xs font-bold uppercase tracking-wider text-primary">{t('Up next · demo')}</p>
-            <h2 id="next-lesson" className="mt-2 font-headline text-xl font-extrabold text-on-surface">{t('Everyday conversation')}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{t('A sample speaking practice session with your teacher.')}</p>
-            <p className="mt-5 rounded-xl bg-surface px-4 py-3 text-sm font-semibold text-on-surface">{t('Thursday · 17:00 · Online')}</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">{t('Joinable class · demo')}</p>
+            <h2 id="next-lesson" className="mt-2 font-headline text-xl font-extrabold text-on-surface">{t(classroom.title)}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+              {t('Level {level} · {specialization}', { level: classroom.level, specialization: classroom.specialization })}
+            </p>
+            <p className="mt-4 rounded-xl bg-surface px-4 py-3 text-sm font-semibold text-on-surface">
+              {t('{date} · {time}', { date: classroom.date, time: classroom.time })}
+            </p>
+            <Link
+              to={`/classroom/${classroom.id}`}
+              className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition hover:bg-primary-dim focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">video_call</span>
+              {t('Join online classroom')}
+            </Link>
+            <p className="mt-3 text-xs leading-relaxed text-on-surface-variant">
+              {t('A teacher and an AI student can join this live room.')}
+            </p>
           </section>
           <section className="rounded-3xl border border-primary/10 bg-gradient-to-br from-primary/10 to-secondary/10 p-6 sm:p-7">
             <span className="material-symbols-outlined text-3xl text-primary" aria-hidden="true">support_agent</span>

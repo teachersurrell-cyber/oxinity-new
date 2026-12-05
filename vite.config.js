@@ -21,6 +21,7 @@ const staticAppRoutes = [
   'courses',
   'student-portal',
   'teacher-portal',
+  'classroom/teens-t2',
   ...courseIds.map((courseId) => `courses/${courseId}`),
 ]
 

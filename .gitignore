@@ -1,0 +1,13 @@
+.vercel/
+dist/
+node_modules/
+.env
+.env.*
+!.env.example
+agent/.env
+agent/.env.*
+!agent/.env.example
+agent/.venv/
+agent/livekit.toml
+agent/__pycache__/
+agent/src/__pycache__/

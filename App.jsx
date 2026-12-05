@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
@@ -13,6 +13,7 @@ import { clearDemoAccount, getStoredDemoAccount } from './auth/demoSession';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 
 const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+const Classroom = lazy(() => import('./pages/Classroom'));
 
 function RoleRoute({ account, requiredRole, children }) {
   const location = useLocation();
@@ -26,6 +27,16 @@ function RoleRoute({ account, requiredRole, children }) {
   }
 
   return children;
+}
+
+function ClassroomRoute({ account }) {
+  const location = useLocation();
+
+  if (!account) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
+
+  return <Classroom account={account} />;
 }
 
 function AppContent() {
@@ -63,6 +74,14 @@ function AppContent() {
             <Route path="/courses" element={<Courses />} />
             <Route path="/courses/:courseId" element={<CourseDetail />} />
             <Route path="/login" element={<SignIn onSignIn={setAccount} />} />
+            <Route
+              path="/classroom/:classId"
+              element={
+                <Suspense fallback={<p className="mx-auto max-w-3xl px-6 pb-20 pt-32 text-on-surface-variant">Loading classroom…</p>}>
+                  <ClassroomRoute account={account} />
+                </Suspense>
+              }
+            />
             <Route
               path="/student-portal/*"
               element={<RoleRoute account={account} requiredRole="student"><StudentPortal account={account} /></RoleRoute>}
